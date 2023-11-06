@@ -5,7 +5,7 @@ The API is powered by AWS API Gateway and AWS Lambda Functions. It has a dedicat
 #### Products
 
 The following JSON structure shows the format of a `Product` resource:
-```json
+```
 {
 	"PLU": string \d{12},
 	"name": string,
@@ -20,7 +20,7 @@ The following JSON structure shows the format of a `Product` resource:
 
 #### Address
 The following JSON structure shows the format of an `Address` resource:
-```json
+```
 {
 	"firstName": string,
 	"middleName": string,
@@ -36,7 +36,7 @@ The following JSON structure shows the format of an `Address` resource:
 
 #### Payment Method
 The following JSON structure shows the format of a `PaymentMethod` resource:
-```json
+```
 {
 	"nameOnCard": string,
 	"cardNumber": string \d{8,19},
@@ -47,7 +47,7 @@ The following JSON structure shows the format of a `PaymentMethod` resource:
 
 #### Order Request
 The following JSON structure shows the format of an `OrderRequest` resource:
-```json
+```
 {
 	"items": [string],
 	"shippingAddress": Address,
@@ -59,7 +59,7 @@ The following JSON structure shows the format of an `OrderRequest` resource:
 
 #### Order
 The following JSON structure shows the format of an `OrderRequest` resource:
-```json
+```
 {
 	"OrderId": string,
 	"user_id": string,
