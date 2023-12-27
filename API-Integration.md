@@ -76,28 +76,22 @@ The following JSON structure shows the format of an `OrderRequest` resource:
 `user_id` is the Cognito id of the user that placed the order.
 `cardNumber` only contains the last four digits of the card number.
 ### Endpoints
-`GET /products`
-Retrieves a list of all products in the product catalog.
-Authentication is not required to access this endpoint.
 
-`GET /products/{PLU+}`
-Retrieves a the product with the provided PLU.
-Authentication is not required to access this endpoint.
+| Endpoint | Description | Authenticated? |
+| :------- | :---------- | :------------- |
+| GET /products | Retrieves a list of all products in the product catalog. | No |
+| GET /products/{PLU+} | Retrieves the product with the provided PLU. | No |
+| GET /orders | Retrieves all the authenticated user's orders. | Yes |
+| POST /orders | Creates an order from a user provided Order Request and returns the generated order id. | Yes |
+| GET /orders/{OrderId+} | Retrieves the order with the provided order id if it was created by the requester. | Yes |
 
-`GET /orders`
-Retrieves all of the authenticated user's orders.
-To access this endpoint the `Authorization` header must be provided with a valid Cognito Identity token.
+To access authorized endpoints, the `Authorization` header must be provided with a valid Cognito Identity token.
 
-`POST /orders`
-Creates an order and returns the generated `OrderId`.
-To access this endpoint the `Authorization` header must be provided with a valid Cognito Identity token.
-Error codes:
-Returns `400 - Bad Request` if any input validation fails. See the input validation section for more information on input validation for order requests.
-Returns `403 - Forbidden` if the user has not verified their email address.
-
-`GET /orders/{OrderId+}`
-Retrieves the order with the provided order id if it was created by the requester.
-To access this endpoint the `Authorization` header must be provided with a valid Cognito Identity token.
+Error codes:\
+400 – Bad Request:\
+&ensp;&ensp;&ensp;When any input validation fails. See the input validation section for more information on input validation for order requests.\
+403 – Forbidden:\
+&ensp;&ensp;&ensp;When the provided Identity Token is invalid or when the user has not verified their email address.
 ### Authentication
 Users must provide an Identity Token to access the /orders endpoint. The Identity Token is validated with a Authorizer function provided by Cognito. It is a Lambda Function that takes the token and checks it against Cognito's public to ensure it is valid. The authorizer function is called before each request is sent to the API's handlers. If the token is not provided, the user will receive a `401 - Unauthorized` status code. If the token is not valid, the user will receive a `403 - Forbidden` status code.
 ### Authorization
