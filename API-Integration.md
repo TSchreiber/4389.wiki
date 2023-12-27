@@ -1,5 +1,3 @@
-## API Integration
----
 The API is powered by AWS API Gateway and AWS Lambda Functions. It has a dedicated domain: [https://jdq3pe0p88.execute-api.us-east-2.amazonaws.com](https://jdq3pe0p88.execute-api.us-east-2.amazonaws.com/). It features two stages: `Prod` for production and `Testing` for testing. API requests are throttled at 10,000 requests per second, with a burst rate of 5,000 requests.
 ### Resource Types
 #### Products
