@@ -1,6 +1,9 @@
 ### Product Catalog and Cart
 The product catalog is accessible on the home page. When the user visits the home page, the client makes a request to the `/products` endpoint of the API. The API responds with a list of products that the client then adds to the product grid. Each product card has an image of the product, the product’s name, description, and price, and a button to add the product to the user’s cart.
 
+<img src="images/product-card.png" alt="Example product card" style="float: right"/>
+![Example product card](images/product-card.png)
+
 The products that are shown on the page are simply whatever products the API decides to send. At the moment the API is sending every product in the database, but if the API were to change (for example, adding personalized recommendations or sponsored products) the front-end would not need to be changed at all.
 
 When the user presses the “Add to cart” button, they will see the item added at the to right of the screen. The cart list shows the number of items in the cart, and the current subtotal which is simply the sum of the listed price of each item in the cart. They will also have the option to remove any one of the items in the cart and the option to proceed to checkout.
