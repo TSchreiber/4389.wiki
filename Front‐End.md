@@ -1,11 +1,7 @@
 ### Product Catalog and Cart
+<img src="images/product-card.png" alt="Example product card" align="right" height="100"/>
+
 The product catalog is accessible on the home page. When the user visits the home page, the client makes a request to the `/products` endpoint of the API. The API responds with a list of products that the client then adds to the product grid. Each product card has an image of the product, the product’s name, description, and price, and a button to add the product to the user’s cart.
-
-###### Image tag:
-<img src="images/product-card.png" alt="Example product card" style="float: right"/>
-
-###### Markdown:
-![Example product card](images/product-card.png)
 
 The products that are shown on the page are simply whatever products the API decides to send. At the moment the API is sending every product in the database, but if the API were to change (for example, adding personalized recommendations or sponsored products) the front-end would not need to be changed at all.
 
