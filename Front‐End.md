@@ -1,9 +1,11 @@
 ### Product Catalog and Cart
-<img src="images/product-card.png" alt="Example product card" align="right" height="100"/>
+<img src="images/product-card.png" alt="Example product card" align="right" height="250"/>
 
 The product catalog is accessible on the home page. When the user visits the home page, the client makes a request to the `/products` endpoint of the API. The API responds with a list of products that the client then adds to the product grid. Each product card has an image of the product, the product’s name, description, and price, and a button to add the product to the user’s cart.
 
 The products that are shown on the page are simply whatever products the API decides to send. At the moment the API is sending every product in the database, but if the API were to change (for example, adding personalized recommendations or sponsored products) the front-end would not need to be changed at all.
+
+<img src="images/cart.png" alt="Example cart" align="right" height="150"/>
 
 When the user presses the “Add to cart” button, they will see the item added at the to right of the screen. The cart list shows the number of items in the cart, and the current subtotal which is simply the sum of the listed price of each item in the cart. They will also have the option to remove any one of the items in the cart and the option to proceed to checkout.
 
@@ -40,7 +42,14 @@ The checkout page has three forms,
 
 The address forms are based on the U.S. Web Design System ([USWDS](https://designsystem.digital.gov/templates/form-templates/)) standards for address and personal information. They do not have a template for card information, but we simply followed the pattern and added fields for payment information with the same classes. The templates did not have any input validation rules except for a pattern on the zip code field, so we added “required” attributes to all the required fields and we added custom validation functions to the card number and card expiration date fields. The card number validator ensures that the card number has a valid number of digits and that it passes the [Luhn check](https://en.wikipedia.org/wiki/Luhn_algorithm). The card expiration validator ensures that the expiration is provided in either `MM/YY` or `MM/YYYY` format and that the card is not expired.
 
+![Showcase of the custom validation rules](images/form-error-messages.png)
+
 The card number input also has a custom formatter to add spaces between chunks of numbers according to the spacing on the card. The formatter automatically detects the card type based on the Issuer Identification Number (IIN) range and sets the spacing pattern accordingly.
+
+Visa, Mastercard, and most other credit cards use the 4-4-4-4 pattern.\
+![Showcase of 4-4-4-4 chunking pattern](images/visa-chunking.png)\
+American Express, which starts with “34” or “37”, uses the 4-6-5 pattern.\
+![Showcase of 4-6-5 chunking pattern](images/amex-chunking.png)
 
 See also: [Credit card spacing patterns](https://baymard.com/checkout-usability/credit-card-patterns)
 ### Order Summary
