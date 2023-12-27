@@ -52,5 +52,15 @@ American Express, which starts with “34” or “37”, uses the 4-6-5 pattern
 ![Showcase of 4-6-5 chunking pattern](images/amex-chunking.png)
 
 See also: [Credit card spacing patterns](https://baymard.com/checkout-usability/credit-card-patterns)
+
+The form also has a checkbox for selecting whether to use the shipping address as the billing address.
+
+When the box is selected, the rest of the form is not visible,\
+![Billing address section with no input boxes](images/use-shipping-address.png)\
+When the box is not selected, the rest of the form is visible,\
+![Billing address section with input boxes](images/dont-use-shipping-address.png)\
+If the box is selected and the user submits the form, then the function that sends the request to the server will first copy the information from the shipping address to the billing address before sending the request.
 ### Order Summary
 After the user has successfully submitted an order, the API will respond with an order id. The client will redirect the user to the summary page for the order which is `/order/{order id}`, where `{order id}` is the order id returned from the API. When the user loads the order page, the client will extract the order id from the URL and fetch the order information from the `/orders/{OrderId+}` endpoint of the API. The client will then show the order summary and the items included in it. The order summary will show all the information about the order, including shipping address, payment method, billing address (if it is different than the shipping address), and the order’s total price. Below the summary box is a list of all the items that were purchased.
+
+![Showcase of order summary page](images/order-summary.png)
