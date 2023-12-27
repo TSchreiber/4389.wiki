@@ -1,5 +1,5 @@
 ### Product Catalog and Cart
-<img src="images/product-card.png" alt="Example product card" align="right" height="250"/>
+<img src="images/product-card.png" alt="Example product card" align="right" height="200"/>
 
 The product catalog is accessible on the home page. When the user visits the home page, the client makes a request to the `/products` endpoint of the API. The API responds with a list of products that the client then adds to the product grid. Each product card has an image of the product, the product’s name, description, and price, and a button to add the product to the user’s cart.
 
